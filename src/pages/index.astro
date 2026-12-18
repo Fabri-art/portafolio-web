@@ -1,5 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard, { type Props as Project } from '../components/ProjectCard.astro';
+
+const projects: Project[] = [
+	{
+		title: 'Pipeline Analítico en AWS',
+		description:
+			'Ingesta, transformación y consulta serverless de datos sobre AWS con almacenamiento particionado y automatización por eventos.',
+		tags: ['AWS', 'S3', 'Glue', 'Athena', 'Python'],
+		status: 'En desarrollo',
+	},
+	{
+		title: 'Escáner Automatizado DevSecOps',
+		description:
+			'Flujo CI/CD con análisis estático (SAST), auditoría de dependencias y detección de secretos integrado antes de cada despliegue.',
+		tags: ['DevSecOps', 'AppSec', 'GitHub Actions', 'SAST', 'Docker'],
+		status: 'En desarrollo',
+	},
+	{
+		title: 'Infraestructura IaC con Terraform en AWS',
+		description:
+			'Módulos reutilizables de red, cómputo y políticas IAM con estado remoto, mínimo privilegio y entornos reproducibles.',
+		tags: ['Terraform', 'AWS', 'IaC', 'IAM', 'VPC'],
+		status: 'Completado',
+	},
+	{
+		title: 'Plataforma SaaS Multi-Tenant RBAC',
+		description:
+			'Backend multi-inquilino con aislamiento lógico de datos, autenticación segura y control de acceso granular por roles y permisos.',
+		tags: ['Backend', 'RBAC', 'Multi-Tenant', 'PostgreSQL', 'REST API'],
+		status: 'En desarrollo',
+	},
+];
 ---
 
 <BaseLayout title="Fabricio Bernales | Backend, Cloud AWS & AppSec">
@@ -16,7 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		</p>
 		<div class="flex flex-wrap items-center gap-3 pt-2">
 			<a
-				href="https://github.com"
+				href="https://github.com/Fabri-art"
 				target="_blank"
 				rel="noopener noreferrer"
 				class="inline-flex items-center justify-center rounded-md bg-neutral-100 px-5 py-2.5 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-100"
@@ -29,6 +61,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			>
 				CV
 			</a>
+		</div>
+	</section>
+
+	<section aria-labelledby="proyectos-heading" class="border-t border-neutral-800/80 pt-12">
+		<div class="mb-6 flex flex-col gap-1">
+			<h2 id="proyectos-heading" class="text-2xl font-semibold tracking-tight text-neutral-50">
+				Proyectos
+			</h2>
+			<p class="text-sm text-neutral-400">
+				Selección de proyectos en arquitectura cloud, automatización de seguridad y backend.
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+			{projects.map((project) => <ProjectCard {...project} />)}
 		</div>
 	</section>
 </BaseLayout>
